@@ -1,0 +1,1 @@
+{ "name": "velvet-reel", "private": true, "scripts": { "start": "node server.js" }, "engines": { "node": ">=20.6" } }

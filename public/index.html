@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Velvet Reel Cinema</title>
+<meta name="claude:search" content="A demo movie ticket booking site for an invented cinema. Pick a film, day, showtime and seats, then get a ticket stub. Payments are not real.">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<main>
+<header><h1>Velvet Reel Cinemas</h1><p class="mute" id="user"></p></header>
+
+<section id="home">
+  <h2>Now showing</h2><div class="films" id="films"></div>
+  <h2>My tickets</h2><div id="mine"></div>
+</section>
+
+<section id="login" hidden>
+  <h2>Log in with your mobile</h2>
+  <input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number">
+  <button class="go" id="send">Send OTP</button>
+  <div id="otpBox" hidden>
+    <p id="demo"></p>
+    <input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" aria-label="OTP">
+    <button class="go" id="verify">Verify OTP</button>
+  </div>
+</section>
+
+<section id="seatsPage" hidden>
+  <h2 id="picked"></h2>
+  <div class="row" id="days"></div><p></p><div class="row" id="times"></div>
+  <p class="mute">Rows A–D ₹180, rows E–F (recliners) ₹300. Up to 8 seats.</p>
+  <div class="hall"><div class="screen">Screen this way</div><div id="seats"></div></div>
+  <p id="sum"></p>
+  <button class="go" id="book">Confirm seats</button>
+</section>
+
+<section id="pay" hidden>
+  <h2>Payment</h2>
+  <p id="order"></p>
+  <p class="mute">You choose UPI, card or net banking in the Razorpay window.</p>
+  <p><button class="go" id="payNow">Pay now</button></p>
+</section>
+
+<p id="msg" role="status"></p>
+<button id="back" hidden>Back to films</button>
+</main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
